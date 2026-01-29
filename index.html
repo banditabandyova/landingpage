@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MISSION: GORGEOUS ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=VT323&family=Outfit:wght@400;800&display=swap" rel="stylesheet">
+    <style>
+        /* CUSTOM CURSOR */
+        body {
+            cursor: url('https://cur.cursors-4u.net/others/oth-6/oth608.cur'), auto !important;
+        }
+        
+        /* THE TOTALLY SPIES BACKGROUND GIF */
+        .bg-video-wrap {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -2;
+            background: url('https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExaXhueTFjamE3NWdvcWtrd214ZnpwcWQ2OWlmczhtanNhYWVmc2E1YSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/jiLd4SPwSLJHQGD8md/giphy.gif') no-repeat center center fixed;
+            background-size: cover;
+        }
+        /* Pink Scanner Overlay so we can read text */
+        .overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: rgba(255, 0, 128, 0.6); /* Hot pink filter */
+            background-image: linear-gradient(transparent 50%, rgba(255, 255, 255, 0.1) 50%);
+            background-size: 100% 4px;
+            pointer-events: none;
+        }
+
+        /* SCANLINE ANIMATION */
+        .scanline {
+            width: 100%;
+            height: 5px;
+            background: rgba(255, 255, 255, 0.8);
+            opacity: 0.5;
+            position: fixed;
+            top: 0;
+            z-index: 9999;
+            pointer-events: none;
+            box-shadow: 0px 0px 20px 5px #ff00ff;
+            animation: scan 3s linear infinite;
+        }
+        @keyframes scan { 0% { top: -10%; } 100% { top: 110%; } }
+
+        /* TYPOGRAPHY */
+        .y2k-font { font-family: 'Shrikhand', cursive; }
+        .pixel-font { font-family: 'VT323', monospace; }
+        
+        /* NEON GLOW TEXT */
+        .glow-text {
+            text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 20px #ff00de, 0 0 30px #ff00de, 0 0 40px #ff00de;
+        }
+
+        /* THE GADGET CARDS (Super Glossy) */
+        .gadget-card {
+            background: rgba(255, 200, 221, 0.85); /* Milky pink transparency */
+            backdrop-filter: blur(10px);
+            border: 4px solid #ff69b4;
+            border-radius: 30px;
+            /* MEGA PINK GLOW BOX SHADOW */
+            box-shadow: 0 0 15px #ff1493, 0 0 30px #ff69b4, inset 0 0 20px rgba(255,255,255,0.5);
+            overflow: hidden;
+            position: relative;
+        }
+        /* Shiny reflection effect on cards */
+        .gadget-card::before {
+            content: ''; position: absolute; top: 0; left: -50%; width: 100%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: skewX(-25deg); pointer-events: none;
+        }
+
+        /* SLOT MACHINE STYLES */
+        .slot-window {
+            height: 100px; overflow: hidden;
+            background: #fff0f5; border: 3px solid #ff1493; border-radius: 15px;
+            box-shadow: inset 0 0 10px #ff69b4;
+        }
+        .slot-item {
+            height: 100px; display: flex; align-items: center; justify-content: center;
+            font-family: 'Shrikhand', cursive; font-size: 2rem; color: #d100d1;
+            text-shadow: 2px 2px 0px #ffb6c1;
+        }
+        .btn-spy {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+            border: 3px solid #fff; color: white; font-weight: 800;
+            box-shadow: 5px 5px 0px #d100d1, 0 0 15px #ff69b4;
+            transition: 0.2s;
+        }
+        .btn-spy:hover { transform: scale(1.05); box-shadow: 7px 7px 0px #d100d1, 0 0 25px #ff69b4; }
+        .btn-spy:active { transform: translate(3px, 3px); box-shadow: 0px 0px 0px #d100d1; }
+
+        /* SPARKLE TRAIL JS STYLES */
+        .trail-sparkle {
+            position: fixed; pointer-events: none;
+            color: #ff69b4; font-size: 14px; z-index: 9999;
+            animation: fadeOut 1s forwards;
+        }
+        @keyframes fadeOut { to { opacity: 0; transform: translateY(-20px) scale(0.5); } }
+    </style>
+</head>
+<body class="min-h-screen font-['Outfit'] overflow-x-hidden pb-24">
+    
+    <div class="bg-video-wrap"></div>
+    <div class="overlay"></div>
+    <div class="scanline"></div>
+
+    <header class="text-center pt-16 pb-10 relative z-10">
+        <h1 class="y2k-font text-6xl text-white glow-text uppercase">Agent [Name]</h1>
+        <div class="inline-block mt-4 px-6 py-2 bg-pink-500/50 border-2 border-white rounded-full backdrop-blur-md">
+             <p class="pixel-font text-2xl text-white tracking-widest">STATUS: DEEP COVER PRINCESS 💅</p>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-6 space-y-12 relative z-10">
+        
+        <div class="gadget-card p-8">
+            <div class="flex justify-between items-center mb-6">
+                 <h2 class="y2k-font text-3xl text-[#d100d1]">Vibe Scanner v3.0</h2>
+                 <div class="flex gap-2">
+                     <div class="w-4 h-4 rounded-full bg-red-500 animate-pulse shadow-[0_0_10px_red]"></div>
+                     <div class="w-4 h-4 rounded-full bg-green-400 shadow-[0_0_10px_green]"></div>
+                 </div>
+            </div>
+            
+            <div class="slot-window mb-6 relative">
+                <div class="absolute top-1/2 -left-3 -translate-y-1/2 text-pink-500 text-2xl">▶</div>
+                <div class="absolute top-1/2 -right-3 -translate-y-1/2 text-pink-500 text-2xl">◀</div>
+                
+                <div id="slot-container" class="transition-transform duration-[1.5s] cubic-bezier(0.25, 1, 0.5, 1)">
+                    <div class="slot-item">PYTHON_QUEEN</div>
+                    <div class="slot-item">AESTHETIC_GOALS</div>
+                    <div class="slot-item">CREATIVE_DIR.</div>
+                    <div class="slot-item">WEB3_BADDIE</div>
+                    <div class="slot-item">TRENDSETTER</div>
+                </div>
+            </div>
+
+            <button onclick="spin()" class="btn-spy w-full py-4 rounded-2xl text-xl tracking-widest uppercase">
+                ACTIVATE SCAN
+            </button>
+            <p id="result-text" class="text-center pixel-font text-xl mt-4 text-pink-700 opacity-0 transition-opacity">
+                SCAN COMPLETE.
+            </p>
+        </div>
+
+        <div class="gadget-card p-8">
+             <h2 class="y2k-font text-3xl text-[#d100d1] mb-4">Top Secret Dossier</h2>
+             <div class="bg-white/40 p-4 rounded-xl border-2 border-dashed border-pink-400 font-medium text-pink-900">
+                 "She doesn't just understand the assignment, she *is* the assignment."
+             </div>
+             <p class="mt-4 text-pink-800">
+                 Specializing in high-impact digital experiences and keeping it cute 24/7. Access my full network below.
+             </p>
+        </div>
+
+    </main>
+
+    <nav class="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
+        <div class="flex gap-4 p-3 bg-pink-500/80 backdrop-blur-md border-4 border-white rounded-full shadow-[0_0_20px_#ff1493]">
+            <button class="text-3xl hover:-translate-y-2 transition-transform">💖</button>
+            <button class="text-3xl hover:-translate-y-2 transition-transform">✨</button>
+            <button class="text-3xl hover:-translate-y-2 transition-transform">🦋</button>
+        </div>
+    </nav>
+
+    <script>
+        // --- SPARKLE TRAIL EFFECT ---
+        document.addEventListener('mousemove', function(e) {
+            let body = document.querySelector('body');
+            let sparkle = document.createElement('span');
+            sparkle.classList.add('trail-sparkle');
+            let x = e.offsetX;
+            let y = e.offsetY;
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            // Random sparkles
+            let icons = ['✨', '💖', '🌸', '⭐'];
+            sparkle.innerText = icons[Math.floor(Math.random() * icons.length)]; 
+            body.appendChild(sparkle);
+            setTimeout(function() {
+                sparkle.remove();
+            }, 1000);
+        });
+
+        // --- SLOT MACHINE LOGIC ---
+        const container = document.getElementById('slot-container');
+        const resultText = document.getElementById('result-text');
+        const items = document.querySelectorAll('.slot-item');
+        let isSpinning = false;
+
+        function spin() {
+            if (isSpinning) return;
+            isSpinning = true;
+            resultText.style.opacity = '0';
+            
+            // Make it spin multiple times before landing
+            let spins = 5; 
+            let finalIdx = Math.floor(Math.random() * items.length);
+            let totalScroll = (items.length * spins) + finalIdx;
+            
+            // Temporarily duplicate items for smooth infinite scroll illusion
+            container.innerHTML += container.innerHTML; 
+
+            container.style.transition = "transform 1.5s cubic-bezier(0.25, 1, 0.5, 1)";
+            container.style.transform = `translateY(-${totalScroll * 100}px)`;
+            
+            setTimeout(() => {
+                resultText.style.opacity = '1';
+                resultText.innerText = "MATCH CONFIRMED: " + items[finalIdx].innerText;
+                
+                // Reset for next spin (instant jump back to original position)
+                setTimeout(() => {
+                    container.style.transition = "none";
+                    container.style.transform = `translateY(-${finalIdx * 100}px)`;
+                    // Remove duplicates
+                    while (container.children.length > items.length) {
+                        container.removeChild(container.lastChild);
+                    }
+                    isSpinning = false;
+                }, 1000);
+
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
